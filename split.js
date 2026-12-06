@@ -239,8 +239,8 @@
   }
 
   // ---------- actions ----------
-  function newTrip() {
-    const name = (prompt('Trip name', 'Vanuatu ' + new Date().getFullYear()) || '').trim().slice(0, 40);
+  async function newTrip() {
+    const name = await askText('Name this trip', 'Vanuatu ' + new Date().getFullYear(), 40);
     if (!name) { render(); return; }
     const t = { id: uid(), name, people: [], items: [], rates: {}, settle: 'AUD', created: Date.now() };
     trips.push(t); activeId = t.id; draft = null; save(); render();
@@ -315,7 +315,7 @@
     const text = summaryText(trip());
     try { if (navigator.share) { await navigator.share({ title: trip().name, text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text); alert('Copied - paste it into a message.'); }
-    catch { prompt('Copy this:', text); }
+    catch { askText('Copy this and paste it into a message', text.replace(/\n/g, ' · '), 2000); }
   }
 
   async function exportTrip() {
@@ -393,18 +393,40 @@
     menu.classList.add('open');
   }
   menu.addEventListener('click', e => {
+    if (menu._ask) {
+      const a = e.target.closest('[data-ask]');
+      if (a) menu._ask(a.dataset.ask === '1'); else if (e.target === menu) menu._ask(false);
+      return;
+    }
     const b = e.target.closest('[data-m]');
     if (e.target === menu || (b && b.dataset.m === 'close')) { menu.classList.remove('open'); return; }
     if (b) { menu.classList.remove('open'); menu._opts[+b.dataset.m].fn(); }
   });
+
+  // In-app text box (some browsers block prompt()).
+  function askText(title, value, maxLen) {
+    return new Promise(resolve => {
+      $('menuBox').innerHTML = `<h2>${esc(title)}</h2>
+        <input class="txt" id="askInput" maxlength="${maxLen}" value="${esc(value || '')}" autocomplete="off" enterkeyhint="done">
+        <div class="formbtns"><button class="btn" data-ask="0">Cancel</button><button class="btn go" data-ask="1">OK</button></div>`;
+      menu._ask = ok => {
+        const v = ok ? $('askInput').value.trim().slice(0, maxLen) : '';
+        menu._ask = null; menu.classList.remove('open'); resolve(v);
+      };
+      menu.classList.add('open');
+      const inp = $('askInput');
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') menu._ask(true); });
+      setTimeout(() => { inp.focus(); inp.select(); }, 50);
+    });
+  }
 
   function tripMenu() {
     const t = trip();
     showMenu(t.name, [
       { label: '📤 Send whole trip to someone', fn: exportTrip },
       { label: '📥 Import a trip', fn: () => $('importFile').click() },
-      { label: '✏️ Rename trip', fn: () => {
-        const n = (prompt('Trip name', t.name) || '').trim().slice(0, 40);
+      { label: '✏️ Rename trip', fn: async () => {
+        const n = await askText('Rename trip', t.name, 40);
         if (n) { t.name = n; save(); render(); }
       } },
       { label: '🗑️ Delete trip', danger: true, fn: () => {
@@ -418,8 +440,8 @@
     const t = trip(), p = t.people.find(x => x.id === id);
     const used = t.items.some(it => it.paidBy === id || it.ids.includes(id));
     showMenu(p.name, [
-      { label: '✏️ Rename', fn: () => {
-        const n = (prompt('Name', p.name) || '').trim().slice(0, 30);
+      { label: '✏️ Rename', fn: async () => {
+        const n = await askText('Rename ' + p.name, p.name, 30);
         if (n) { p.name = n; save(); render(); }
       } },
       { label: used ? '🗑️ Remove (used in items - edit those first)' : '🗑️ Remove from trip', danger: true, fn: () => {

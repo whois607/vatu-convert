@@ -3,6 +3,12 @@
 A simple currency converter for your phone (Vanuatu vatu and more), with a
 bill splitter for trips. Works with no internet once it's on your phone.
 
+**Rate history:** tap *📈 Rate history & best day* under the converter for a
+1M / 3M / 6M / 1Y chart of your pair (drag along it to see each day), how
+today compares with the average, the best and worst days, and whether any day
+of the week has tended to be better. Each day downloads once and is kept on
+the phone (about 1 MB for a year), so it works offline after that.
+
 **Split bills:** start a trip, add everyone's names, then add each bill in any
 currency: tap who paid and who shared it (or **All**), or type custom amounts.
 It shows who owes who in AUD (or any currency), using the exchange rate from

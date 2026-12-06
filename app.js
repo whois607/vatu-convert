@@ -84,6 +84,7 @@ function convert(amount, from, to) {
 }
 
 function render() {
+  if (window.__histRender) window.__histRender();
   $('fromName').textContent = nameOf(sel.from);
   $('toName').textContent = nameOf(sel.to);
 

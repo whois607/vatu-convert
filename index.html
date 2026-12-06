@@ -133,6 +133,30 @@
     width: 100%; max-width: 520px; padding: 18px 18px max(18px, env(safe-area-inset-bottom)); }
   .sheetlike h2 { margin: 0 0 12px; font-size: 19px; }
   .sheetlike .btn { width: 100%; margin-top: 8px; padding: 14px; text-align: left; }
+
+  /* rate history */
+  #histCard { margin-bottom: 12px; padding: 0 14px; overflow: hidden; }
+  #histCard > *:last-child { margin-bottom: 14px; }
+  #histCard > .histHead:last-child { margin-bottom: 0; }
+  .histHead { width: calc(100% + 28px); margin: 0 -14px; display: flex; justify-content: space-between; background: none; border: none;
+    color: var(--text); font-size: 16px; font-weight: 600; padding: 14px; cursor: pointer; }
+  .hchips { align-items: center; margin-bottom: 8px; }
+  .hchips button { padding: 6px 12px; font-size: 14px; }
+  .hchips .pair { margin-left: auto; color: var(--dim); font-size: 14px; font-weight: 600; }
+  #histSvg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  #histSvg .ax { fill: var(--dim); font-size: 10px; }
+  .histTip { text-align: center; font-size: 14px; margin: 4px 0 8px; min-height: 1.2em; }
+  .hstats { font-size: 14px; line-height: 1.5; }
+  .hstats > div { padding: 5px 0; border-top: 1px solid var(--line); }
+  .wk { font-size: 13px; }
+  .wkrow { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .wkrow > span:first-child { width: 32px; color: var(--dim); }
+  .wkrow > span:last-child { width: 56px; text-align: right; }
+  .wkrow.best > span:first-child { color: var(--accent); font-weight: 700; }
+  .wkbar { flex: 1; height: 10px; position: relative; background: var(--bg); border-radius: 5px; }
+  .wkbar::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--line); }
+  .wkbar i { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+  .wkbar i.p { background: var(--accent); } .wkbar i.n { background: var(--bad); }
 </style>
 </head>
 <body>
@@ -170,6 +194,7 @@
 </div>
 
 <div id="rate"></div>
+<div class="card" id="histCard"></div>
 <div class="chips" id="chips"></div>
 <div class="card" id="quick"></div>
 </div>
@@ -193,5 +218,6 @@
 
 <script src="app.js"></script>
 <script src="split.js"></script>
+<script src="history.js"></script>
 </body>
 </html>
