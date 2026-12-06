@@ -254,4 +254,12 @@ $('nativeInstall').addEventListener('click', async () => {
 });
 window.addEventListener('appinstalled', () => { $('installBtn').style.display = 'none'; closeSheet(); });
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // When an update installs, reload once so the new version shows straight away.
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) location.reload();
+    hadController = true;
+  });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
