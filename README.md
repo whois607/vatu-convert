@@ -1,7 +1,13 @@
 # Vatu Convert
 
-A simple currency converter for your phone (Vanuatu vatu and more).
-Works with no internet once it's on your phone.
+A simple currency converter for your phone (Vanuatu vatu and more), with a
+bill splitter for trips. Works with no internet once it's on your phone.
+
+**Split bills:** start a trip, add everyone's names, then add each bill in any
+currency: tap who paid and who shared it (or **All**), or type custom amounts.
+It shows who owes who in AUD (or any currency), using the exchange rate from
+the day each bill was added. Share the result by message, or send the whole
+trip to someone else's phone (trip menu ⋯ → Send whole trip / Import a trip).
 
 ## Put it on your phone - 3 steps
 

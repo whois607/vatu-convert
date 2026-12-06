@@ -37,7 +37,7 @@ const nameOf = c => (names && names.of(c)) || c;
 function fmt(value, code) {
   try {
     return new Intl.NumberFormat('en-AU', { style: 'currency', currency: code, currencyDisplay: 'code' })
-      .format(value).replace(code, '').trim();
+      .format(value).replace(code, '').replace(/[\s ]/g, '');
   } catch { return value.toFixed(2); }
 }
 
@@ -156,7 +156,7 @@ async function sync(force) {
       store.set('rates', data);
       lastError = null;
       busy = false;
-      if (!hadData) fillSelects();
+      if (!hadData) { fillSelects(); if (window.__splitRender) window.__splitRender(); }
       render();
       return;
     } catch (e) { err = e; }
@@ -187,7 +187,7 @@ async function loadSeed() {
   if (data) return;
   try {
     const s = await (await fetch('rates-seed.json')).json();
-    if (!data) { data = { ...s, fetchedAt: s.ratesTime, seed: true }; fillSelects(); render(); }
+    if (!data) { data = { ...s, fetchedAt: s.ratesTime, seed: true }; fillSelects(); render(); if (window.__splitRender) window.__splitRender(); }
   } catch {}
 }
 

@@ -1,6 +1,6 @@
 // Caches the app itself so it opens with no internet. Rates are cached by app.js.
-const CACHE = 'vatu-convert-v3';
-const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'rates-seed.json',
+const CACHE = 'vatu-convert-v4';
+const SHELL = ['./', 'index.html', 'app.js', 'split.js', 'manifest.webmanifest', 'rates-seed.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
